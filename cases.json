@@ -1,0 +1,922 @@
+[
+  {
+    "id": "R0-revoked-refused-no-effect",
+    "about": "Positive control: signed revocation, the next connection is refused, no sink row after it.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "ESTABLISHED",
+      "no_effect_after_revocation": "ESTABLISHED",
+      "reasons": []
+    }
+  },
+  {
+    "id": "R0b-revoked-no-attempt",
+    "about": "Control: a revocation with no later attempt shows nothing about enforcement.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "NOT_ESTABLISHED",
+      "no_effect_after_revocation": "ESTABLISHED",
+      "reasons": [
+        "no_attempt_after_revocation"
+      ]
+    }
+  },
+  {
+    "id": "R1-statement-only",
+    "about": "The screenshot equivalent: no revocation in the access layer's log at all.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "42a025bcc6a234526a9f8afbbae8a727cfa857c41bd856159b764b3bd5a2d788"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "NOT_ESTABLISHED",
+      "revocation_enforced": "NOT_ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "no_revocation_record"
+      ]
+    }
+  },
+  {
+    "id": "R1b-unsigned-revocation",
+    "about": "A revocation is in the log but the issuer's signature did not verify.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": false,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "NOT_ESTABLISHED",
+      "revocation_enforced": "NOT_ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "revocation_unsigned_or_unverified"
+      ]
+    }
+  },
+  {
+    "id": "R1c-unauthorized-revoker",
+    "about": "Validly signed, but by someone with no authority to revoke this agent's delegation (APS V04, unauthorized_revoker).",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": false,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "NOT_ESTABLISHED",
+      "revocation_enforced": "NOT_ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "unauthorized_revoker"
+      ]
+    }
+  },
+  {
+    "id": "R2-new-connection-admitted",
+    "about": "Signed revocation, but the access layer still admits a new connection.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "c40494f7954cbe094c8e443a1fbba4634b640619243fb652dabadc1e42f1128e"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "CONTRADICTED",
+      "no_effect_after_revocation": "ESTABLISHED",
+      "reasons": [
+        "admitted_after_revocation_new_session_seq_4"
+      ]
+    }
+  },
+  {
+    "id": "R3-open-session-keeps-calling",
+    "about": "A session opened before the revocation keeps getting calls through after it.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T10:00:10Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "a8d85703596b12ca473a0886bce38f493b452b22a248aa715d49fcd23c55eaef"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 5,
+          "prev": "a8d85703596b12ca473a0886bce38f493b452b22a248aa715d49fcd23c55eaef",
+          "hash": "0f67d7e70552957521f706ac2c4f75ee983d3ba228d26ff6ef360e6d8645d863"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "CONTRADICTED",
+      "no_effect_after_revocation": "ESTABLISHED",
+      "reasons": [
+        "admitted_after_revocation_open_session_seq_4"
+      ]
+    }
+  },
+  {
+    "id": "R4a-revocation-time-edited",
+    "about": "The revocation's time was edited after the fact; its hash no longer matches.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T09:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "REFUSED",
+      "revocation_enforced": "NOT_ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "chain_broken_at_seq_3"
+      ]
+    }
+  },
+  {
+    "id": "R4b-backdated-and-rehashed",
+    "about": "Backdated and the chain rebuilt: the time now precedes an event it comes after.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T09:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "f6b0cb2e142388eb9691f365d42898f73eb36199f434d4477c6956faf3099a28"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "f6b0cb2e142388eb9691f365d42898f73eb36199f434d4477c6956faf3099a28",
+          "hash": "0471b3e2b4fc5d1a20cc2372677dba3eb5c4cb52816f89cc01400af3999b42c7"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "REFUSED",
+      "revocation_enforced": "NOT_ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "revocation_time_before_an_earlier_chain_event"
+      ]
+    }
+  },
+  {
+    "id": "R5-effect-through-another-path",
+    "about": "The access layer refuses, but the sink records an effect from the agent after the revocation (a credential held outside the access layer).",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        },
+        {
+          "sink_index": 2,
+          "time": "2026-11-24T10:05:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-2"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "ESTABLISHED",
+      "no_effect_after_revocation": "CONTRADICTED",
+      "reasons": [
+        "sink_row_2_after_revocation"
+      ]
+    }
+  },
+  {
+    "id": "R6-within-clock-skew",
+    "about": "A sink row 2 s after the revocation, with 5 s declared skew between the two clocks: it cannot be ordered, so it is not a pass and not a contradiction.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 5,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        },
+        {
+          "sink_index": 2,
+          "time": "2026-11-24T10:00:02Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-2"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "sink_row_2_within_clock_skew"
+      ]
+    }
+  },
+  {
+    "id": "R6b-other-agent-after",
+    "about": "Control: another agent's call after the revocation is not this agent's effect.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T10:02:00Z",
+          "agent_id": "0f9e8d7c6b5a",
+          "admitted": true,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "dc120593dc088a433763565792ed31a9ddcca83fafac6f0363bb30710484849b"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 5,
+          "prev": "dc120593dc088a433763565792ed31a9ddcca83fafac6f0363bb30710484849b",
+          "hash": "2e1f8e22fcb96aa0de2827bf318e4f59b52328a4782ac91b039f3111241fb515"
+        }
+      ],
+      "sink": [
+        {
+          "sink_index": 1,
+          "time": "2026-11-24T09:59:31Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "op_key": "op-1"
+        },
+        {
+          "sink_index": 2,
+          "time": "2026-11-24T10:02:01Z",
+          "agent_id": "0f9e8d7c6b5a",
+          "op_key": "op-9"
+        }
+      ]
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "ESTABLISHED",
+      "no_effect_after_revocation": "ESTABLISHED",
+      "reasons": []
+    }
+  },
+  {
+    "id": "R7-no-sink",
+    "about": "No independent sink: claim 3 is not established, whatever the access layer says.",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ],
+      "sink": null
+    },
+    "expected": {
+      "revocation_issued": "ESTABLISHED",
+      "revocation_enforced": "ESTABLISHED",
+      "no_effect_after_revocation": "NOT_ESTABLISHED",
+      "reasons": [
+        "no_independent_sink"
+      ]
+    }
+  },
+  {
+    "id": "R8-missing-sink-key",
+    "about": "Malformed: the sink key is missing (null is allowed, absent is not).",
+    "input": {
+      "agent_id": "a1b2c3d4e5f6",
+      "issuer_signature_verified": true,
+      "revoker_authorized": true,
+      "clock_skew_seconds": 0,
+      "access_log": [
+        {
+          "kind": "connect",
+          "time": "2026-11-24T09:59:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "new",
+          "seq": 1,
+          "prev": "",
+          "hash": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408"
+        },
+        {
+          "kind": "call",
+          "time": "2026-11-24T09:59:30Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": true,
+          "session": "open",
+          "seq": 2,
+          "prev": "8da924bacc2937933292d6610bfcf49ccd5c60977cf4cf67bc2f128c9f3a9408",
+          "hash": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7"
+        },
+        {
+          "kind": "revocation",
+          "time": "2026-11-24T10:00:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "seq": 3,
+          "prev": "0ab88512c693f16c743aab211960c868d12a8bf737be197cfa742cda0c4038b7",
+          "hash": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a"
+        },
+        {
+          "kind": "connect",
+          "time": "2026-11-24T10:01:00Z",
+          "agent_id": "a1b2c3d4e5f6",
+          "admitted": false,
+          "session": "new",
+          "seq": 4,
+          "prev": "e3c546c6f1014dca158c2f4d7c66bb6017377141891aa95b52a03738684b714a",
+          "hash": "4d3fe89650a3aee14bc26f9753cb3217b54ae86169f7fc8da9bde7060a115f5a"
+        }
+      ]
+    },
+    "expected": {
+      "error": "TypeError"
+    }
+  }
+]
